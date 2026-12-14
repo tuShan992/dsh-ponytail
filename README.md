@@ -53,7 +53,7 @@ Notes on the DSH-native behaviour:
 - **`/ponytail` affects the next step**, because the system prompt for a step
   is assembled before the pre-step hook runs — the same caveat the upstream
   OpenCode port documents.
-- **Skill invocation**: the six skills are served through DSH's skill registry.
+- **Skill invocation**: the bundled skills are served through DSH's skill registry.
   `/ponytail-help` and `/ponytail-gain` are one-shot cards shown directly;
   `/ponytail-review`, `/ponytail-audit` and `/ponytail-debt` start a model turn
   that runs the matching skill. You can also just ask for a skill by name
@@ -87,7 +87,7 @@ Set `off` to stop auto-activation; a session then stays quiet until you run
   routes.
 - `client.js` — the web half: the **Ponytail** settings page (sync button +
   version/status readout).
-- `skills/` — the six ponytail skills, copied from upstream v5.3.3.
+- `skills/` — the bundled ponytail skills, copied from upstream.
 - `cordis.patch.yml` — the DSH bundle layer that inserts the plugin row.
 - `scripts/sync-upstream.mjs` — re-packages the plugin from the latest upstream
   release (see *Syncing upstream* below).

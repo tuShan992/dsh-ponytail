@@ -11,7 +11,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 export const name = "dsh-ponytail";
 
 // The four services this plugin uses:
-//   skills       — serve the six `ponytail*` skills from ./skills
+//   skills       — serve the bundled `ponytail*` skills from ./skills
 //   systemPrompt — inject the active ruleset into every turn
 //   commands     — provide the `/ponytail` mode command
 //   webServer    — the settings-page sync route (client half in ./client.js)
@@ -159,8 +159,20 @@ function unquote(value) {
   return trimmed;
 }
 
-// Minimal YAML frontmatter reader: enough for the six skill files
-// (scalar `name`, and `description` as inline, folded `>`, or literal `|`).
+const TRUE_VALUE = /^(true|yes|on|1)$/i;
+const FALSE_VALUE = /^(false|no|off|0)$/i;
+
+// DSH defaults both surfaces to allowed; only an explicit opt-out flips one.
+function invocationFor(meta) {
+  return {
+    modelInvocable: !TRUE_VALUE.test(meta["disable-model-invocation"] || ""),
+    userInvocable: !FALSE_VALUE.test(meta["user-invocable"] || ""),
+  };
+}
+
+// Minimal YAML frontmatter reader: enough for the bundled skill files
+// (scalars, including the invocation flags, and `description` as inline,
+// folded `>`, or literal `|`).
 function parseFrontmatter(text) {
   const result = {};
   const lines = text.split(/\r?\n/);
@@ -247,7 +259,7 @@ function scanSkills() {
       source: "bundled",
       provider: PROVIDER_NAME,
       rank: BUNDLED_SKILL_RANK,
-      invocation: { modelInvocable: true, userInvocable: true },
+      invocation: invocationFor(meta),
       resourceBase: { kind: "directory", path: dir },
       locator: pathToFileURL(file).href,
       path: file,
@@ -942,7 +954,7 @@ export function apply(ctx) {
         description: (meta.description || "").trim() || `The ${skillName} skill.`,
         source: "bundled",
         provider: PROVIDER_NAME,
-        invocation: { modelInvocable: true, userInvocable: true },
+        invocation: invocationFor(meta),
         resourceBase: { kind: "directory", path: dir },
         path: file,
         content: body,
@@ -1191,4 +1203,3 @@ export function apply(ctx) {
 
 // Exposed for the cleanup/source self-tests only; not part of the plugin API.
 export { dependsOnSelf, removeSourceClone, ensureSourceRepo, cleanupWorkerCode };
-

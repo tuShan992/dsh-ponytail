@@ -41,13 +41,19 @@ check("inject lists the four services", JSON.stringify(mod.inject) === JSON.stri
 // ---- skills --------------------------------------------------------------
 console.log("skills");
 const list = await provider.list();
-check("provider lists six skills", list.length === 6, `got ${list.length}: ${list.map((s) => s.name).join(", ")}`);
+// Whatever the current upstream ships; a hardcoded count breaks on every
+// release that adds a skill.
+const bundled = fs.readdirSync(new URL("skills/", import.meta.url))
+  .filter((name) => fs.existsSync(new URL(`skills/${name}/SKILL.md`, import.meta.url)));
+check("provider lists every bundled skill", list.length === bundled.length, `got ${list.length}: ${list.map((s) => s.name).join(", ")}`);
 const names = new Set(list.map((s) => s.name));
-for (const want of ["ponytail", "ponytail-review", "ponytail-audit", "ponytail-debt", "ponytail-gain", "ponytail-help"]) {
+for (const want of bundled) {
   check(`candidate ${want} present`, names.has(want));
 }
 const pony = list.find((s) => s.name === "ponytail");
 check("candidate has invocation flags", pony?.invocation?.modelInvocable === true && pony?.invocation?.userInvocable === true);
+const taskToPr = list.find((s) => s.name === "ponytail-task-to-pr");
+check("disable-model-invocation reaches the provider", taskToPr?.invocation?.modelInvocable === false && taskToPr?.invocation?.userInvocable === true);
 check("candidate has resourceBase directory", pony?.resourceBase?.kind === "directory" && fs.existsSync(pony.resourceBase.path));
 check("candidate rank is a number", typeof pony?.rank === "number");
 check("candidate description parsed from folded YAML", typeof pony?.description === "string" && pony.description.length > 20 && !pony.description.startsWith(">"), pony?.description?.slice(0, 40));

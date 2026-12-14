@@ -1,7 +1,7 @@
 {
   "name": "dsh-ponytail",
-  "version": "5.3.3",
-  "description": "Ponytail — the laziest senior dev, as a DSH plugin. Always-on lazy-senior-dev ruleset + the six ponytail skills + a /ponytail mode command, ported from DietrichGebert/ponytail.",
+  "version": "5.4.0",
+  "description": "Ponytail — the laziest senior dev, as a DSH plugin. Always-on lazy-senior-dev ruleset + the bundled ponytail skills + a /ponytail mode command, ported from DietrichGebert/ponytail.",
   "license": "MIT",
   "type": "module",
   "main": "index.js",
@@ -52,6 +52,6 @@
   },
   "upstream": {
     "name": "@dietrichgebert/ponytail",
-    "version": "5.3.3"
+    "version": "5.4.0"
   }
 }
