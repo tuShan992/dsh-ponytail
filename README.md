@@ -20,7 +20,7 @@ the upstream plugin does:
    check (on by default) polls the registry and shows a red dot beside Settings
    when a newer release exists — click it to sync without opening Settings.
 
-Upstream v5.3.3 (MIT, © Dietrich Gebert). The skill bodies are copied from the
+Upstream v5.4.0 (MIT, © Dietrich Gebert). The skill bodies are copied from the
 upstream repo; the Cordis glue is DSH-native.
 
 ## What you get
